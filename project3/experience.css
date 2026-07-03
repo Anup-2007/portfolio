@@ -1,0 +1,303 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0d0821,#0f161c,#081624);
+    color:#fff;
+}
+
+/* ================= Header ================= */
+
+header{
+    padding:20px 8%;
+}
+
+/* Navigation */
+
+.navigation{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    padding:18px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border-radius:50px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.navigation a{
+    text-decoration:none;
+    color:#fff;
+    font-size:18px;
+    font-weight:500;
+    transition:.3s;
+    position:relative;
+}
+
+.navigation a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:3px;
+    background:#00f2fe;
+    transition:.4s;
+}
+
+.navigation a:hover{
+    color:#00f2fe;
+}
+
+.navigation a:hover::after{
+    width:100%;
+}
+
+/* Heading */
+
+.heading{
+    text-align:center;
+    margin-top:45px;
+}
+
+.heading h1{
+    font-size:3rem;
+    letter-spacing:2px;
+    text-shadow:0 0 15px rgba(255,255,255,.3);
+    animation:fadeDown 1s ease;
+}
+
+/* ================= Main ================= */
+
+main{
+    width:90%;
+    max-width:1100px;
+    margin:auto;
+    padding:50px 0;
+}
+
+/* ================= Cards ================= */
+
+.container{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    margin-bottom:30px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    animation:fadeUp 1s ease;
+}
+
+.container h2{
+    color:#00f2fe;
+    font-size:2.2rem;
+}
+
+/* ================= Information Section ================= */
+
+main > div:nth-child(2){
+    background:rgba(255,255,255,.05);
+    padding:25px;
+    border-radius:18px;
+    text-align:center;
+    margin-bottom:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.3);
+    animation:fadeUp 1.2s ease;
+}
+
+main > div:nth-child(2) h2{
+    color:white;
+    font-size:1.8rem;
+}
+
+/* ================= Timeline List ================= */
+
+main > div:nth-child(3){
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(10px);
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    animation:fadeUp 1.4s ease;
+}
+
+ul{
+    list-style:none;
+}
+
+ul li{
+    position:relative;
+    margin:25px 0;
+    padding:18px 20px 18px 60px;
+    background:rgba(255,255,255,.05);
+    border-left:4px solid #00f2fe;
+    border-radius:12px;
+    transition:.4s;
+    font-size:18px;
+    line-height:1.7;
+}
+
+ul li::before{
+    content:"💻";
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:22px;
+}
+
+ul li:hover{
+    transform:translateX(12px);
+    background:rgba(0,242,254,.12);
+    box-shadow:0 10px 20px rgba(0,242,254,.15);
+}
+
+/* ================= Last Heading ================= */
+
+main > h2{
+    margin-top:40px;
+    text-align:center;
+    font-size:1.7rem;
+    color:#00f2fe;
+    line-height:1.8;
+    background:rgba(255,255,255,.05);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    animation:fadeUp 1.6s ease;
+}
+
+/* ================= Footer ================= */
+
+footer{
+    margin-top:60px;
+    padding:25px;
+    text-align:center;
+    background:rgba(0,0,0,.25);
+}
+
+footer h2{
+    font-size:18px;
+    font-weight:400;
+    color:#fff;
+}
+
+/* ================= Animations ================= */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Floating Animation */
+
+.container,
+main > div:nth-child(2),
+main > div:nth-child(3),
+main > h2{
+    animation:fadeUp 1s ease, float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:900px){
+
+    .navigation{
+        flex-wrap:wrap;
+        gap:18px;
+        border-radius:20px;
+    }
+
+    .heading h1{
+        font-size:2.3rem;
+    }
+
+    .container h2{
+        font-size:1.8rem;
+    }
+
+    main > div:nth-child(2) h2{
+        font-size:1.4rem;
+    }
+
+    ul li{
+        font-size:17px;
+    }
+
+    main > h2{
+        font-size:1.4rem;
+    }
+
+}
+
+@media(max-width:600px){
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .navigation a{
+        font-size:16px;
+    }
+
+    .heading h1{
+        font-size:1.9rem;
+    }
+
+    ul li{
+        font-size:15px;
+        padding-left:50px;
+    }
+
+    ul li::before{
+        font-size:18px;
+    }
+
+    main > h2{
+        font-size:1.2rem;
+    }
+
+    footer h2{
+        font-size:15px;
+    }
+
+}

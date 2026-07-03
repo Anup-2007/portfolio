@@ -1,0 +1,249 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0d0821,#0f161c,#081624);
+    color:#fff;
+}
+
+/* ================= Header ================= */
+
+header{
+    padding:20px 8%;
+}
+
+/* Navigation */
+
+.navigation{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:30px;
+    padding:18px;
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border-radius:50px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.navigation a{
+    text-decoration:none;
+    color:#fff;
+    font-size:18px;
+    font-weight:500;
+    position:relative;
+    transition:.3s;
+}
+
+.navigation a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0;
+    height:3px;
+    background:#00f2fe;
+    transition:.4s;
+}
+
+.navigation a:hover{
+    color:#00f2fe;
+}
+
+.navigation a:hover::after{
+    width:100%;
+}
+
+/* Heading */
+
+.heading{
+    text-align:center;
+    margin-top:50px;
+}
+
+.heading h1{
+    font-size:3rem;
+    letter-spacing:2px;
+    text-shadow:0 0 15px rgba(255,255,255,.3);
+    animation:fadeDown 1s ease;
+}
+
+/* ================= Main ================= */
+
+main{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding:60px 0;
+}
+
+/* Intro Card */
+
+main > div:first-child{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    animation:fadeUp 1s ease;
+    margin-bottom:35px;
+}
+
+main > div:first-child h2{
+    color:#00f2fe;
+    font-size:2rem;
+}
+
+/* Contact Card */
+
+.container{
+    background:rgba(255,255,255,.05);
+    backdrop-filter:blur(15px);
+    border-radius:20px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+    animation:fadeUp 1.3s ease;
+}
+
+.container a{
+    display:inline-block;
+    text-decoration:none;
+    color:#fff;
+    font-size:1.3rem;
+    font-weight:500;
+    padding:18px 30px;
+    border:2px solid #00f2fe;
+    border-radius:50px;
+    transition:.4s;
+    box-shadow:0 0 15px rgba(0,242,254,.2);
+}
+
+.container a:hover{
+    background:#00f2fe;
+    color:#081624;
+    transform:translateY(-5px);
+    box-shadow:0 0 25px rgba(0,242,254,.6);
+}
+
+/* ================= Footer ================= */
+
+footer{
+    margin-top:60px;
+    padding:30px;
+    text-align:center;
+    background:rgba(0,0,0,.25);
+}
+
+footer h2{
+    font-size:18px;
+    font-weight:400;
+    margin:10px 0;
+}
+
+footer hr{
+    width:80%;
+    margin:20px auto;
+    border:1px solid rgba(255,255,255,.2);
+}
+
+/* ================= Animations ================= */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.container{
+    animation:fadeUp 1s ease,float 5s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-8px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:900px){
+
+    .navigation{
+        flex-wrap:wrap;
+        gap:20px;
+        border-radius:20px;
+    }
+
+    .heading h1{
+        font-size:2.4rem;
+    }
+
+    main > div:first-child h2{
+        font-size:1.6rem;
+    }
+
+    .container a{
+        font-size:1.1rem;
+    }
+}
+
+@media(max-width:600px){
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .navigation a{
+        font-size:16px;
+    }
+
+    .heading h1{
+        font-size:2rem;
+    }
+
+    .container{
+        padding:30px 20px;
+    }
+
+    .container a{
+        width:100%;
+        font-size:1rem;
+        padding:15px;
+    }
+
+    footer h2{
+        font-size:15px;
+    }
+}
